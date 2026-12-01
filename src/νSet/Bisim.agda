@@ -18,17 +18,30 @@ open FE fe-axiom
 open UA ua-axiom
 open HSet-FE fe-axiom
 
-νSet-<-≃ : ∀ {n} → (D D' : νSet-< n) → Type₁
+νSet-<-≃ : ∀ {n} → (D D' : νSet-< n)
+         → Type
+νSet-=-≃ : ∀ {n} → {D D' : νSet-< n} (E : νSet-= n D) (E' : νSet-= n D')
+         → νSet-<-≃ D D' → Type
+
 νSet-<-≃→≡ : ∀ {n} → {D D' : νSet-< n} → νSet-<-≃ D D' → D ≡ D'
-  
+
+νSet-=-≃ E E' D≃D' =
+  ∀ d → E (subst (λ - → fullframe - .Dom) (sym (νSet-<-≃→≡ D≃D')) d) .Dom ≃ E' d .Dom
+
 νSet-<-≃ {zero} D D' = ⊤
 νSet-<-≃ {1+ n} (D , E) (D' , E') =
-  Σ[ D≡D' ∈ νSet-<-≃ D D' ]
-  (∀ d → E (subst (λ - → frame n n (◆₂ n) - .Dom) (sym (νSet-<-≃→≡ D≡D')) d) .Dom ≃ E' d .Dom)
-  
+  Σ[ D≃D' ∈ νSet-<-≃ D D' ] νSet-=-≃ E E' D≃D'
+
+νSet-=-≃→≡ : ∀ {n} → {D D' : νSet-< n} {E : νSet-= n D} {E' : νSet-= n D'}
+           → (D≃D' : νSet-<-≃ D D')
+           → νSet-=-≃ E E' D≃D'
+           → subst (νSet-= n) (νSet-<-≃→≡ D≃D') E ≡ E'
+νSet-=-≃→≡ {E = E} {E'} D≃D' E≃E' =
+  subst-fun-l (νSet-<-≃→≡ D≃D') (λ - → E -) ∙ funExt λ d → HSet-≡ _ (E' d) (ua (E≃E' d))
+
 νSet-<-≃→≡ {zero} D≃D' = refl
 νSet-<-≃→≡ {1+ n} {D , E} {D' , E'} (D≡D' , E≡E') =
-  Σ-≡→≡ ((νSet-<-≃→≡ D≡D') , subst-fun-l (νSet-<-≃→≡ D≡D') (λ - → E -) ∙ funExt λ d → HSet-≡ _ (E' d) (ua (E≡E' d)))
+  Σ-≡→≡ ((νSet-<-≃→≡ D≡D') , νSet-=-≃→≡ D≡D' E≡E')
 
 ≃[] : νSet-<-≃ tt tt
 ≃[] = tt
@@ -46,4 +59,4 @@ record νSet->-≃ {n} {D D' : νSet-< n}
 open νSet->-≃ public
 
 νSet-≃ : (νSet νSet' : νSet) → Type₁
-νSet-≃ νSet νSet' = νSet->-≃ ≃[] νSet νSet' 
+νSet-≃ νSet νSet' = νSet->-≃ ≃[] νSet νSet'

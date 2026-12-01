@@ -6,7 +6,7 @@ open import Axioms.Univalence
 
 module Correspondence.Inverses
   (fe-axiom : FunExt-Axiom)
-  (ua-axiom : Univalence-Axiom) 
+  (ua-axiom : Univalence-Axiom)
   (arity : Type)
   where
 
@@ -34,7 +34,7 @@ Presheaf-getFrame m psh p q {zero} (ineq₃ δpn δqn Hpq Hpn Hqn Hpqn) d
   with recover-nat-eq p q Hpq | recover-nat-eq δqn δpn Hpqn
 ... | refl | refl = refl
 Presheaf-getFrame m psh p (1+ q) {1+ δ} (ineq₃ (1+ δpn) δqn Hpq Hpn Hqn Hpqn) d =
-  let 1+p≤q≤n = ineq₃ δpn δqn Hpq Hpn Hqn Hpqn in 
+  let 1+p≤q≤n = ineq₃ δpn δqn Hpq Hpn Hqn Hpqn in
   cong ₁ (Presheaf-getFrame m psh (1+ p) (1+ q) {δ} 1+p≤q≤n d)
 
 Presheaf-getPainting : ∀ m → (psh : Presheaf-< m)
@@ -80,7 +80,7 @@ Presheaf-νFace m psh p p≤m ε d =
     (Presheaf-frame m (psh₁ psh) p p≤m (psh .Face .₁ .₂ p (⇓₂ (⇑₂ p≤m)) ε d))
     (Presheaf-painting m (psh₁ psh) p p≤m
       (psh .Face .₁ .₂ p p≤m ε d)))
-    ≡⟨ subst-const (Presheaf-restr-frame m psh p p (◆₃ p≤m) ε d) _ ⟩ 
+    ≡⟨ subst-const (Presheaf-restr-frame m psh p p (◆₃ p≤m) ε d) _ ⟩
   getPainting m p m (◆₃' p≤m) _ _
     (Presheaf-frame m (psh₁ psh) p p≤m (psh .Face .₁ .₂ p (⇓₂ (⇑₂ p≤m)) ε d))
     (Presheaf-painting m (psh₁ psh) p p≤m
@@ -89,8 +89,7 @@ Presheaf-νFace m psh p p≤m ε d =
   ( Presheaf-frame m (psh₁ psh) m (◆₂ m) (psh .Face .₁ .₂ p p≤m ε d)
   , psh .Face .₁ .₂ p p≤m ε d , refl) ∎
 
-opaque
-  νFace-νSet-<-≃ : ∀ n
+νFace-νSet-<-≃ : ∀ n
       → (D D' : νSet-< n)
       → (E : fullframe D .Dom → HSet) (E' : fullframe D' .Dom → HSet)
       → (D≃D' : νSet-<-≃ D D')
@@ -101,7 +100,7 @@ opaque
       → νFace n p p≤n ε (D , E) (subst (λ - → fullframe - .Dom) (sym (νSet-<-≃→≡ (D≃D' , E≃E'))) d)
       ≡ ( subst (λ - → fullframe - .Dom) (sym (νSet-<-≃→≡ D≃D')) (νFace n p p≤n ε (D' , E') d .₁)
         , invEq (E≃E' (νFace n p p≤n ε (D' , E') d .₁)) (νFace n p p≤n ε (D' , E') d .₂))
-  νFace-νSet-<-≃ n D D' E E' D≃D' E≃E' d p p≤n ε =
+νFace-νSet-<-≃ n D D' E E' D≃D' E≃E' d p p≤n ε =
    νFace n p p≤n ε (D , E) (subst (λ - → fullframe - .Dom) (sym (νSet-<-≃→≡ (D≃D' , E≃E'))) d)
     ≡⟨ subst-application (λ - → fullframe - .Dom) (νFace n p p≤n ε) (sym (νSet-<-≃→≡ (D≃D' , E≃E'))) ⟩⁻¹
    subst (λ - → TotalSpace (- .₁) (- .₂) .Dom) {a = D' , E'} {a' = D , E}
@@ -200,7 +199,7 @@ f∘g-νSetₙ m D d = f' , (g' , g'∘f'∼id) , (g' , f'∘g'∼id)
     ( subst (λ - → fullframe - .Dom) (sym (νSet-<-≃→≡ (f∘g-νSet-< m D))) d
     ≡ Presheaf-frame m (νSet-psh-< D) m (◆₂ m) d')
  g' c = (d , c) , f∘g-frame-≡ m D d c
- 
+
  g'∘f'∼id : ∀ c → g' (f' c) ≡ c
  g'∘f'∼id ((d' , c) , coh) = Σ-≡→≡ (Σ-≡→≡ (
     subst-inj _ (coh ∙ (sym (f∘g-frame-≡ m D d' c))) ,
@@ -287,7 +286,7 @@ g∘f-Face : ∀ m → (zipper : Presheaf-zipper m)
               (Presheaf-next m zipper)
               n p p≤n ε d)
          ≡ zipper .|Face-≥| n p p≤n ε
-            (g∘f-F0 m zipper (1+ n) .₁ d) 
+            (g∘f-F0 m zipper (1+ n) .₁ d)
 g∘f-Face m zipper (1+ n) = g∘f-Face (1+ m) (bump-zipper m zipper) n
 g∘f-Face m zipper zero p p≤n ε (d , (c , eq)) =
   (νFace m p p≤n ε (Presheaf-νSet-< (1+ m) (psh→psh-< (bump-zipper m zipper)))
@@ -298,7 +297,7 @@ g∘f-Face m zipper zero p p≤n ε (d , (c , eq)) =
     ≡⟨ cong (λ - → - .₂ .₁) (Presheaf-νFace m (psh→psh-< (bump-zipper m zipper)) p p≤n ε c) ⟩
   zipper .|Face-≥| zero p p≤n ε c ∎
 
-f∘g : ∀ νSet → νSet-≃ (f (g νSet)) νSet 
+f∘g : ∀ νSet → νSet-≃ (f (g νSet)) νSet
 f∘g νSet = f∘g-νSet-> 0 tt νSet
 
 g∘f : ∀ psh → g (f psh) ≡ psh

@@ -2,10 +2,10 @@ open import Prelude
 
 module HSet where
 
-isContr : ∀ {ℓ} (A : Type ℓ) → Type ℓ 
+isContr : ∀ {ℓ} (A : Type ℓ) → Type ℓ
 isContr A = Σ[ x ∈ A ] (∀ y → x ≡ y)
 
-isProp : ∀ {ℓ} (A : Type ℓ) → Type ℓ 
+isProp : ∀ {ℓ} (A : Type ℓ) → Type ℓ
 isProp A = (x y : A) → x ≡ y
 
 UIP : ∀ {ℓ} (A : Type ℓ) → Type ℓ
@@ -118,8 +118,8 @@ module HSet-FE
       ≡⟨⟩
     subst (λ - → C A) (UIP-isProp has-UIP has-UIP') c
       ≡⟨ subst-const _ c ⟩
-    c ∎ 
-  
+    c ∎
+
  Π-is-set : ∀ {ℓ ℓ'} {A : Type ℓ} {B : A → Type ℓ'} (B-is-set : ∀ x → UIP (B x))
           → UIP ((x : A) → B x)
  Π-is-set B-is-set a a' p q =
@@ -153,5 +153,4 @@ module HSet-UA
  open UA ua-axiom
 
  HSet-≃ : (A B : HSet) → A .Dom ≃ B .Dom → A ≡ B
- HSet-≃ A B = HSet-≡ A B ∘ ua 
- 
+ HSet-≃ A B = HSet-≡ A B ∘ ua

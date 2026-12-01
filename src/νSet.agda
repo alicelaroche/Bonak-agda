@@ -4,7 +4,7 @@ open import Axioms.Univalence
 
 module νSet
   (fe : FunExt-Axiom)
-  (ua : Univalence-Axiom)  
+  (ua : Univalence-Axiom)
   (arity : Type)
   where
 

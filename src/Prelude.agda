@@ -63,7 +63,7 @@ dsubst : ∀ {ℓ ℓ' ℓ''} {X : Type ℓ}
 dsubst A B refl b = b
 
 transport : ∀ {ℓ} {A B : Type ℓ} → A ≡ B → A → B
-transport = subst (λ x → x) 
+transport = subst (λ x → x)
 
 dcong : ∀ {ℓ ℓ'} {A : Set ℓ} {B : A → Set ℓ'} (f : (x : A) → B x) {x y}
       → (p : x ≡ y) → subst B p (f x) ≡ f y
@@ -95,6 +95,10 @@ trans-sym-r : ∀ {ℓ} {A : Type ℓ} {a a' : A} (p : a ≡ a')
             → p ∙ (sym p) ≡ refl
 trans-sym-r refl = refl
 
+sym-inv : ∀ {ℓ} {A : Type ℓ} {a a' : A} (p : a ≡ a')
+        → sym (sym p) ≡ p
+sym-inv refl = refl
+
 subst-dup : ∀ {ℓ ℓ'} {A : Type ℓ} (B : A → A → Type ℓ') {a a' : A}
             → (p : a ≡ a') (b : B a a)
             → subst (λ - → B - -) p b
@@ -118,7 +122,7 @@ subst-sym-l' : ∀ {ℓ ℓ'} {A : Type ℓ} {B : A → Type ℓ'} {a a' : A}
 subst-sym-l' refl = refl
 
 subst-sym-r' : ∀ {ℓ ℓ'} {A : Type ℓ} {B : A → Type ℓ'} {a a' : A}
-            → (p : a ≡ a') 
+            → (p : a ≡ a')
             → subst B p ∘ subst B (sym p) ≡ id
 subst-sym-r' refl = refl
 
@@ -222,7 +226,7 @@ module _ {ℓ} {A : Type ℓ} where
   _ ∎ = refl
 
 record Σ {ℓ ℓ'} (A : Type ℓ) (B : A → Type ℓ') : Type (ℓ ⊔ ℓ') where
-  constructor _,_ 
+  constructor _,_
   field
     ₁ : A
     ₂ : B ₁
@@ -282,11 +286,6 @@ subst-Σ' : ∀ {ℓ ℓ' ℓ''} {X : Set ℓ} {A : X → Set ℓ'} {B : Σ[ x �
          → subst (λ - → B (x₂ , -)) q (subst B (Σ-≡→≡ (p , refl)) b)
          ≡ subst B (Σ-≡→≡ (p , q)) b
 subst-Σ' p refl = refl
-
-data _⊎_ {ℓ} {ℓ'} (A : Type ℓ) (B : Type ℓ') : Type (ℓ ⊔ ℓ') where
-  inl : A → A ⊎ B
-  inr : B → A ⊎ B
-
 
 data ℕ : Type where
   zero : ℕ

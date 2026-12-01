@@ -2,19 +2,24 @@ open import Prelude
 
 module Inequalities where
 
-_≡ℕ_ : ℕ → ℕ → Type
-zero ≡ℕ zero = ⊤
-zero ≡ℕ 1+ m = ⊥
-1+ n ≡ℕ zero = ⊥
+data 𝟘 : Prop where
+
+data 𝟙 : Prop where
+  ⋆ : 𝟙
+
+_≡ℕ_ : ℕ → ℕ → Prop
+zero ≡ℕ zero = 𝟙
+zero ≡ℕ 1+ m = 𝟘
+1+ n ≡ℕ zero = 𝟘
 1+ n ≡ℕ 1+ m = n ≡ℕ m
 
 ≡ℕ-refl : ∀ n → n ≡ℕ n
-≡ℕ-refl zero = tt
+≡ℕ-refl zero = ⋆
 ≡ℕ-refl (1+ n) = ≡ℕ-refl n
 
 infix 4 _≡ℕ_
 
-recover-nat-eq : (n m : ℕ) → .(n ≡ℕ m) → n ≡ m
+recover-nat-eq : (n m : ℕ) → (n ≡ℕ m) → n ≡ m
 recover-nat-eq zero zero n≡m = refl
 recover-nat-eq (1+ n) (1+ m) n≡m = cong suc (recover-nat-eq n m n≡m)
 
@@ -36,10 +41,10 @@ record [_≤_≤_][_]₃ (p q n δ : ℕ) : Type where
   constructor ineq₃
   field
     δpn δqn : ℕ
-    .Hpq  : p + δ ≡ℕ q
-    .Hpn  : p + δpn ≡ℕ n
-    .Hqn  : q + δqn ≡ℕ n
-    .Hpqn : δ + δqn ≡ℕ δpn
+    Hpq  : p + δ ≡ℕ q
+    Hpn  : p + δpn ≡ℕ n
+    Hqn  : q + δqn ≡ℕ n
+    Hpqn : δ + δqn ≡ℕ δpn
 open [_≤_≤_][_]₃ public
 
 record [_≤_≤_≤_][_]₄ (p r q n δ : ℕ) : Type where
@@ -47,16 +52,16 @@ record [_≤_≤_≤_][_]₄ (p r q n δ : ℕ) : Type where
   constructor ineq₄
   field
     δpq δpn δrq δrn δqn : ℕ
-    .Hpr  : p + δ ≡ℕ r
-    .Hpq  : p + δpq ≡ℕ q
-    .Hpn  : p + δpn ≡ℕ n
-    .Hrq  : r + δrq ≡ℕ q
-    .Hrn  : r + δrn ≡ℕ n
-    .Hqn  : q + δqn ≡ℕ n
-    .Hprq : δ + δrq ≡ℕ δpq
-    .Hprn : δ + δrn ≡ℕ δpn
-    .Hpqn : δpq + δqn ≡ℕ δpn
-    .Hrqn : δrq + δqn ≡ℕ δrn
+    Hpr  : p + δ ≡ℕ r
+    Hpq  : p + δpq ≡ℕ q
+    Hpn  : p + δpn ≡ℕ n
+    Hrq  : r + δrq ≡ℕ q
+    Hrn  : r + δrn ≡ℕ n
+    Hqn  : q + δqn ≡ℕ n
+    Hprq : δ + δrq ≡ℕ δpq
+    Hprn : δ + δrn ≡ℕ δpn
+    Hpqn : δpq + δqn ≡ℕ δpn
+    Hrqn : δrq + δqn ≡ℕ δrn
 open [_≤_≤_≤_][_]₄ public
 
 drop₃-1 : ∀ {p q n δ} → (h : [ p ≤ q ≤ n ][ δ ]₃) → [ q ≤ n ][ h .δqn ]₂
@@ -126,7 +131,7 @@ drop₄-3 (ineq₄ _ δpn _ δrn _ Hpr _ Hpn _ Hrn _ _ Hprn _ _) =
 ⇓₃_ : ∀ {p q n δ} → [ 1+ p ≤ 1+ q ≤ 1+ n ][ δ ]₃ → [ p ≤ q ≤ n ][ δ ]₃
 ⇓₃ ineq₃ δpn δqn Hpq Hpn Hqn Hpqn =
  ineq₃ δpn δqn Hpq Hpn Hqn Hpqn
- 
+
 ↑₃_ : ∀ {p q n δ} → [ p ≤ q ≤ n ][ δ ]₃ → [ p ≤ q ≤ 1+ n ][ δ ]₃
 ↑₃ ineq₃ δpn δqn Hpq Hpn Hqn Hpqn =
   ineq₃ (1+ δpn) (1+ δqn) Hpq Hpn Hqn Hpqn
@@ -138,17 +143,16 @@ drop₄-3 (ineq₄ _ δpn _ δrn _ Hpr _ Hpn _ Hrn _ _ Hprn _ _) =
 ⇑₃_ : ∀ {p q n δ} → [ p ≤ q ≤ n ][ δ ]₃ → [ 1+ p ≤ 1+ q ≤ 1+ n ][ δ ]₃
 ⇑₃ ineq₃ δpn δqn Hpq Hpn Hqn Hpqn =
  ineq₃ δpn δqn Hpq Hpn Hqn Hpqn
- 
+
 ↓₄_ : ∀ {p r q n δ} → [ 1+ p ≤ r ≤ q ≤ n ][ δ ]₄ → [ p ≤ r ≤ q ≤ n ][ 1+ δ ]₄
 ↓₄ ineq₄ δpq δpn δrq δrn δqn Hpr Hpq Hpn Hrq Hrn Hqn Hprq Hprn Hpqn Hrqn =
   ineq₄ (1+ δpq) (1+ δpn) δrq δrn δqn Hpr Hpq Hpn Hrq Hrn Hqn Hprq Hprn Hpqn Hrqn
 
-⇓₄_ : ∀ {p r q n δ} → [ 1+ p ≤ 1+ r ≤ 1+ q ≤ 1+ n ][ δ ]₄ → [ p ≤ r ≤ q ≤ n ][ δ ]₄ 
+⇓₄_ : ∀ {p r q n δ} → [ 1+ p ≤ 1+ r ≤ 1+ q ≤ 1+ n ][ δ ]₄ → [ p ≤ r ≤ q ≤ n ][ δ ]₄
 ⇓₄ ineq₄ δpq δpn δrq δrn δqn Hpr Hpq Hpn Hrq Hrn Hqn Hprq Hprn Hpqn Hrqn =
   ineq₄ δpq δpn δrq δrn δqn Hpr Hpq Hpn Hrq Hrn Hqn Hprq Hprn Hpqn Hrqn
 
 --examples of induction, not usable in practice
-
 variable
   ℓ : Level
 
